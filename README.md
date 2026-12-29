@@ -7,6 +7,7 @@ in Unreal Engine.
   <br>
   <strong>
     <a href="#quick-start">&#x25B6;&#xFE0E;&nbsp;Quick&nbsp;Start</a>&nbsp;&nbsp;|&nbsp;
+    <a href="#servers">&#x25A3;&nbsp;Servers</a>&nbsp;&nbsp;|&nbsp;
     <a href="#world-reconstruction">&#x25CE;&nbsp;World&nbsp;Reconstruction</a>&nbsp;&nbsp;|&nbsp;
     <a href="#repository">&#x25C8;&nbsp;Repository</a>&nbsp;&nbsp;|&nbsp;
     <a href="#project">&#x25C6;&nbsp;Project</a>&nbsp;&nbsp;|&nbsp;
@@ -46,6 +47,81 @@ in Unreal Engine.
 |:---:|:---:|
 | Play on Windows without installing Unreal&nbsp;Engine. | Use the exact release tag and matching developer&nbsp;files. |
 | [**Player guide**](docs/quickstart/player/README.md) | [**Developer guide**](docs/quickstart/developer/README.md) |
+
+<br>
+
+## <a name="servers"></a>&#x25A3; Servers
+
+ALIS can be played alone, or online through a small WebSocket server that owns
+health, loot, scores and rewards. Run the server on your own machine to test,
+or host it on the internet to play with others. It needs Python 3.12 or newer,
+or Docker; it does not need Unreal Engine.
+
+| Route | Use it for |
+|---|---|
+| [Local server](#local-server) | Testing online play on one machine |
+| [Hosted server](#hosted-server) | Playing with others over the internet |
+
+### <a name="local-server"></a>Local server
+
+From the repository root, with Python:
+
+```sh
+cd tools/OnlineServer
+python -m pip install -r requirements.txt
+python -m online_server
+```
+
+Or with Docker:
+
+```sh
+docker build -t online-server tools/OnlineServer
+docker run -p 7788:7788 -v online-data:/data online-server
+```
+
+The server answers on `ws://127.0.0.1:7788` and keeps accounts in
+`online.sqlite3` in the folder you started it from, or in the `online-data`
+volume with Docker. For a second player on your network, start it with
+`--host 0.0.0.0` and use this machine's address instead of `127.0.0.1`.
+
+In the game, press `O`, enter `ws://127.0.0.1:7788` and a name, then choose
+Connect. The first visit creates the account. To skip the panel, start the game
+with:
+
+```text
+-OnlineServer=ws://127.0.0.1:7788 -OnlineName=Anna
+```
+
+### <a name="hosted-server"></a>Hosted server
+
+Run the same server on a host that players can reach, with TLS so `wss://`
+protects each player's account token:
+
+```sh
+cd tools/OnlineServer
+python -m online_server --host 0.0.0.0 --database /var/lib/alis/online.sqlite3 \
+  --tls-cert /etc/ssl/alis/fullchain.pem --tls-key /etc/ssl/alis/privkey.pem
+```
+
+Players then connect to `wss://<your host>:7788`. A proxy that already serves
+`wss://` can forward to the server on `127.0.0.1:7788` instead.
+
+Before inviting players:
+
+- **Back up the database.** It holds every account, item and score.
+- **Plan sign-ups.** New accounts are limited to 20 per hour for one network
+  address; behind a proxy every player shares its address, so limit sign-ups
+  there instead.
+- **Tune the rules.** [rules.json](tools/OnlineServer/online_server/rules.json)
+  holds speeds, damage, rewards, drop chances and race courses; pass a changed
+  copy with `--rules`.
+- **Know the limits.** The server has no copy of the world, so it cannot see
+  walls, and one process serves everyone.
+
+The [Online Server](tools/OnlineServer/README.md) guide holds the full
+reference, including the protocol, rules and tests. The
+[online play plugin](Plugins/Gameplay/ProjectOnlinePlay/README.md) covers the
+in-game side.
 
 <br>
 
