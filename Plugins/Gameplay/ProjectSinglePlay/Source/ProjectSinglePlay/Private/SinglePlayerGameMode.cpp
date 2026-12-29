@@ -12,6 +12,7 @@
 #include "Modules/ModuleManager.h"
 #include "ProjectServiceLocator.h"
 #include "Services/ILoadingService.h"
+#include "Services/IOnlinePlayService.h"
 #include "Types/ProjectLoadRequest.h"
 #include "Interfaces/IVitalsEventsSource.h"
 #include "Camera/PlayerCameraManager.h"
@@ -513,6 +514,12 @@ void ASinglePlayerGameMode::HandleDamageTaken(float Amount)
 void ASinglePlayerGameMode::HandleConditionDepleted()
 {
 	if (bDeathSequenceStarted)
+	{
+		return;
+	}
+	// The online server respawns the player in place; a reload would drop the session.
+	const TSharedPtr<IOnlinePlayService> OnlinePlay = FProjectServiceLocator::Resolve<IOnlinePlayService>();
+	if (OnlinePlay && OnlinePlay->OwnsPlayerDeath())
 	{
 		return;
 	}

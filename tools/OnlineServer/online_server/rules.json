@@ -1,0 +1,112 @@
+{
+  "tick_rate": 20,
+  "max_players": 100,
+  "interest_radius": 30000,
+  "movement": {
+    "ground_speed": 1200,
+    "preview_flight_speed": 63000,
+    "allow_preview_flight": true,
+    "fall_speed": 4500,
+    "burst_seconds": 1.5
+  },
+  "combat": {
+    "max_health": 100,
+    "fist_damage": 10,
+    "attack_range": 220,
+    "attack_height": 200,
+    "attack_half_angle": 60,
+    "attack_cooldown": 0.6,
+    "combat_seconds": 10,
+    "respawn_seconds": 5,
+    "spawn_protection": 5,
+    "regen_delay": 15,
+    "regen_per_second": 1,
+    "loot_range": 300,
+    "loot_seconds": 300,
+    "ranked_kill_cooldown": 600
+  },
+  "inventory": {
+    "carry_limit": 200,
+    "world_gains_per_minute": 40,
+    "rare_world_gains_per_hour": 3
+  },
+  "starter_items": {"WaterBottleSmall": 1, "BreadSlice": 2},
+  "items": {
+    "Cap": {},
+    "Cigarette": {},
+    "CigarettePacket": {},
+    "Medkit": {"heal": 15},
+    "EmergencyMedkit": {"heal": 15, "rare": true},
+    "WaterBottle": {},
+    "WaterBottleSmall": {},
+    "WaterBottleMedium": {},
+    "WaterBottleBig": {},
+    "EmergencyWater": {},
+    "BreadSlice": {},
+    "BreadBlackQuarters": {},
+    "FishPaste": {},
+    "BraisedBeans": {},
+    "ChiliConCarne": {},
+    "EmergencyRation": {},
+    "Mushrooms": {},
+    "Lighter": {},
+    "Backpack": {},
+    "EmergencyPouch": {"rare": true},
+    "Crowbar": {"damage": 25, "rare": true},
+    "CompactPryBar": {"damage": 18, "rare": true}
+  },
+  "social": {
+    "max_friends": 100,
+    "teleport_request_seconds": 30,
+    "teleport_cooldown": 30
+  },
+  "daily": {
+    "streak_rewards": [
+      {"WaterBottleSmall": 1, "BreadSlice": 2},
+      {"BraisedBeans": 1},
+      {"Medkit": 1},
+      {"WaterBottleMedium": 1, "FishPaste": 1},
+      {"ChiliConCarne": 2},
+      {"Medkit": 2},
+      {"EmergencyRation": 1, "EmergencyWater": 1}
+    ],
+    "rare_chance": 0.05,
+    "rare_chance_per_streak_day": 0.02,
+    "guaranteed_rare_every": 7
+  },
+  "rare_drops": {
+    "EmergencyMedkit": 40,
+    "CompactPryBar": 30,
+    "EmergencyPouch": 20,
+    "Crowbar": 10
+  },
+  "minigames": {
+    "min_players": 2,
+    "max_players": 16,
+    "lobby_seconds": 300,
+    "countdown_seconds": 10,
+    "rewarded_matches_per_day": 10,
+    "winner_rare_chance": 0.1,
+    "placement_rewards": [
+      {"Medkit": 1, "ChiliConCarne": 1},
+      {"BraisedBeans": 1, "WaterBottleSmall": 1},
+      {"BreadSlice": 2}
+    ],
+    "race": {
+      "checkpoint_radius": 600,
+      "time_limit": 300,
+      "finish_grace": 60,
+      "courses": {
+        "sprint": [[3000, 0], [6000, 1500], [9000, -1500], [12000, 0]],
+        "circuit": [[4000, 0], [6000, 3000], [4000, 6000], [0, 6000], [-2000, 3000], [0, 0]]
+      }
+    },
+    "deathmatch": {
+      "arena_radius": 3000,
+      "kill_limit": 10,
+      "time_limit": 300,
+      "respawn_seconds": 3,
+      "damage": 25
+    }
+  }
+}

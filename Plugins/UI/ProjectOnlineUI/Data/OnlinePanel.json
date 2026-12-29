@@ -1,0 +1,213 @@
+{
+  "$schema": "../../ProjectUI/Data/Schemas/ui_layout.schema.json",
+  "root": {
+    "type": "CanvasPanel",
+    "name": "RootCanvas",
+    "anchor": "Fill",
+    "children": [
+      {
+        "type": "Button",
+        "name": "BackdropButton",
+        "anchor": "Fill",
+        "variant": "Text",
+        "zOrder": 0
+      },
+      {
+        "type": "Border",
+        "name": "PanelBorder",
+        "anchor": "Center",
+        "alignment": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "size": {
+          "x": 780,
+          "y": 560
+        },
+        "background": "Background",
+        "opacity": 0.92,
+        "padding": {
+          "left": 20,
+          "right": 20,
+          "top": 18,
+          "bottom": 18
+        },
+        "zOrder": 1,
+        "children": [
+          {
+            "type": "VerticalBox",
+            "name": "PanelContent",
+            "anchor": "Fill",
+            "spacing": 10,
+            "children": [
+              {
+                "type": "HorizontalBox",
+                "name": "HeaderRow",
+                "spacing": 8,
+                "children": [
+                  {
+                    "type": "TextBlock",
+                    "name": "TitleText",
+                    "text": "ONLINE",
+                    "font": "HeadingMedium",
+                    "color": "Text"
+                  },
+                  {
+                    "type": "Spacer",
+                    "name": "HeaderSpacer",
+                    "size": {
+                      "x": 1,
+                      "y": 1
+                    },
+                    "fillWidth": 1.0
+                  },
+                  {
+                    "type": "Button",
+                    "name": "CloseButton",
+                    "text": "X",
+                    "variant": "Text",
+                    "size": {
+                      "x": 36,
+                      "y": 40
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "TextBlock",
+                "name": "StatusText",
+                "text": "Offline",
+                "font": "BodySmall",
+                "color": "TextSecondary"
+              },
+              {
+                "type": "HorizontalBox",
+                "name": "SignInRow",
+                "spacing": 8,
+                "children": [
+                  {
+                    "type": "SizeBox",
+                    "name": "ServerInputHost",
+                    "size": {
+                      "x": 300,
+                      "y": 40
+                    }
+                  },
+                  {
+                    "type": "SizeBox",
+                    "name": "NameInputHost",
+                    "size": {
+                      "x": 180,
+                      "y": 40
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "name": "ConnectButton",
+                    "text": "Connect",
+                    "variant": "Primary",
+                    "size": {
+                      "x": 140,
+                      "y": 40
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "HorizontalBox",
+                "name": "TabsRow",
+                "spacing": 8,
+                "children": [
+                  {
+                    "type": "Button",
+                    "name": "FriendsTabButton",
+                    "text": "Friends",
+                    "variant": "Primary",
+                    "size": {
+                      "x": 150,
+                      "y": 40
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "name": "GamesTabButton",
+                    "text": "Games",
+                    "variant": "Secondary",
+                    "size": {
+                      "x": 150,
+                      "y": 40
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "name": "BoardsTabButton",
+                    "text": "Leaderboards",
+                    "variant": "Secondary",
+                    "size": {
+                      "x": 150,
+                      "y": 40
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "name": "RewardsTabButton",
+                    "text": "Rewards",
+                    "variant": "Secondary",
+                    "size": {
+                      "x": 150,
+                      "y": 40
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "HorizontalBox",
+                "name": "AddFriendRow",
+                "spacing": 8,
+                "children": [
+                  {
+                    "type": "SizeBox",
+                    "name": "FriendInputHost",
+                    "size": {
+                      "x": 300,
+                      "y": 40
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "name": "AddFriendButton",
+                    "text": "Add friend",
+                    "variant": "Primary",
+                    "size": {
+                      "x": 140,
+                      "y": 40
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "Border",
+                "name": "ContentBorder",
+                "fillHeight": 1.0,
+                "padding": {
+                  "left": 14,
+                  "right": 14,
+                  "top": 12,
+                  "bottom": 12
+                },
+                "background": "Surface",
+                "opacity": 0.88,
+                "children": [
+                  {
+                    "type": "ScrollBox",
+                    "name": "RowsScroll"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

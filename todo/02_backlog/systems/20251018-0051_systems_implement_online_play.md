@@ -1,12 +1,20 @@
 # Implement Online Play
 
-Status: uninvestigated
+Status: first route implemented, not yet verified in the engine
 
-## Current gap
+## Current state
 
-ProjectOnlinePlay is a disabled module shell. It does not currently provide a
-GameMode, session service, matchmaking, party state, network travel, or online
-UI integration.
+[ProjectOnlinePlay](../../../Plugins/Gameplay/ProjectOnlinePlay/README.md)
+connects the game to a self-hosted
+[online server](../../../tools/OnlineServer/README.md). The server has automated
+tests.
+
+## Open work
+
+- [ ] Compile the plugins in Unreal and play a session with two game clients.
+- [ ] Check that other players' bodies animate from server movement.
+- [ ] Add an attack animation for the local player and for others.
+- [ ] Share world pickups, so the server no longer has to trust them.
 
 ## Investigation boundary
 

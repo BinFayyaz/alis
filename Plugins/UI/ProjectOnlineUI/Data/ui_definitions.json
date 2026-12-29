@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ProjectOnlineUI.OnlinePanel",
+    "layer": "UI.Layer.Menu",
+    "widget_class": "/Script/ProjectOnlineUI.W_OnlinePanel",
+    "viewmodel_class": "/Script/ProjectOnlineUI.OnlinePanelViewModel",
+    "layout_json": "OnlinePanel.json",
+    "load": "OnDemand",
+    "spawn": "Persistent",
+    "scope": "PerPlayer",
+    "size_policy": "Fill",
+    "input": "Menu",
+    "priority": 20,
+    "vm_creation": "Global",
+    "auto_visibility": "bPanelVisible"
+  }
+]

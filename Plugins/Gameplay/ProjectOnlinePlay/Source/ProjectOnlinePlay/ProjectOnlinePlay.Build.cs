@@ -11,8 +11,14 @@ public class ProjectOnlinePlay : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
-			"ProjectCore",
-			"ProjectGameplay"
+			"ProjectCore"
+		});
+
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"GameplayTags",
+			"Json",
+			"WebSockets"
 		});
 	}
 }

@@ -1,9 +1,9 @@
 {
   "FileVersion": 3,
   "Version": 1,
-  "VersionName": "0.1.0",
+  "VersionName": "0.2.0",
   "FriendlyName": "Project Online Play",
-  "Description": "GameMode for online multiplayer gameplay (client/server, replication, matchmaking).",
+  "Description": "Connects the running game to the ALIS online server.",
   "Category": "Project.Gameplay",
   "EnabledByDefault": false,
   "CanContainContent": true,
@@ -11,7 +11,6 @@
     { "Name": "ProjectOnlinePlay", "Type": "Runtime", "LoadingPhase": "Default" }
   ],
   "Plugins": [
-    { "Name": "ProjectCore", "Enabled": true },
-    { "Name": "ProjectGameplay", "Enabled": true }
+    { "Name": "ProjectCore", "Enabled": true }
   ]
 }

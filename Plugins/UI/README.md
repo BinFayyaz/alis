@@ -10,6 +10,7 @@ Shared presentation infrastructure and domain-specific presentation adapters.
 | Pause-menu presentation | [ProjectMenuGame](ProjectMenuGame/README.md) |
 | Main-menu presentation | [ProjectMenuMain](ProjectMenuMain/README.md) |
 | Mind presentation | [ProjectMindUI](ProjectMindUI/README.md) |
+| Online play panel and keys | [ProjectOnlineUI](ProjectOnlineUI/README.md) |
 | Settings presentation | [ProjectSettingsUI](ProjectSettingsUI/README.md) |
 | Shared UI framework | [ProjectUI](ProjectUI/README.md) |
 | Vitals presentation | [ProjectVitalsUI](ProjectVitalsUI/README.md) |

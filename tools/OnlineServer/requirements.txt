@@ -1,0 +1,2 @@
+# websockets: BSD-3-Clause, https://github.com/python-websockets/websockets
+websockets==15.0.1
