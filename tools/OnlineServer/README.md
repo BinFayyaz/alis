@@ -25,7 +25,9 @@ In the game, press `O`, enter `ws://<server address>:7788` and a name, and
 choose Connect. The first visit creates the account. The game keeps a secret
 token for later visits, so there is no password and no recovery if it is lost.
 
-`GET /health` answers `ok` while the server runs.
+`GET /health` answers `ok` while the server runs. Opening the server address in
+a browser shows a short page with the address to enter in the game; the game
+itself connects with `ws://`.
 
 ## Host on the internet
 
