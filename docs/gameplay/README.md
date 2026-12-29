@@ -7,6 +7,8 @@
 | Author and run dialogue | [ProjectDialogue](../../Plugins/Features/ProjectDialogue/README.md) |
 | Implement inventory behavior | [ProjectInventory](../../Plugins/Features/ProjectInventory/README.md) |
 | Compose characters | [ProjectCharacter](../../Plugins/Gameplay/ProjectCharacter/README.md) |
+| Connect the game to online play | [ProjectOnlinePlay](../../Plugins/Gameplay/ProjectOnlinePlay/README.md) |
+| Run the online server | [Online Server](../../tools/OnlineServer/README.md) |
 | Implement World behavior | [World plugins](../../Plugins/World/README.md) |
 
 Domain facts belong to the responsible plugin. This router does not reproduce

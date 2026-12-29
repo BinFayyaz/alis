@@ -1,5 +1,10 @@
 # Multiplayer Architecture Overview
 
+> Implemented online play uses a separate WebSocket server and is documented in
+> [ProjectOnlinePlay](../../../Plugins/Gameplay/ProjectOnlinePlay/README.md) and
+> [Online Server](../../../tools/OnlineServer/README.md). The plan below, based on
+> Unreal sessions and replication, is not implemented.
+
 This document outlines how the upcoming multiplayer stack fits into the existing modular architecture. Phase 8 work builds on proven Unreal Engine systems rather than re-implementing core networking.
 
 ## Core Entities

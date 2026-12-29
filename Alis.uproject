@@ -84,6 +84,10 @@
       "Enabled": true
     },
     {
+      "Name": "ProjectOnlineUI",
+      "Enabled": true
+    },
+    {
       "Name": "ProjectLoading",
       "Enabled": true
     },
