@@ -24,6 +24,17 @@ MESSAGE_BURST = 120
 MAX_QUEUE = 1000
 NEW_ACCOUNTS_PER_HOUR = 20  # for one network address
 
+BROWSER_PAGE = """\
+ALIS online server
+
+This address speaks WebSocket, not web pages. In the game, press O, enter this
+address in the online panel and choose Connect:
+
+  {scheme}://{host}
+
+Health check: /health
+"""
+
 
 def _reject_constant(value: str) -> None:
     raise ValueError(value)
@@ -67,15 +78,17 @@ class OnlineServer:
         self.game = game
         self.connections: dict[int, ServerConnection] = {}
         self.new_accounts: dict[str, list[float]] = {}
+        self.secure = False
 
     async def run(
         self, host: str, port: int, tls: ssl.SSLContext | None = None,
         ready: asyncio.Future | None = None,
     ) -> None:
+        self.secure = tls is not None
         # Compression adds delay and gains little on messages this small.
         async with serve(
             self.handle, host, port, ssl=tls, compression=None,
-            max_size=MAX_MESSAGE_BYTES, process_request=self.health,
+            max_size=MAX_MESSAGE_BYTES, process_request=self.http_request,
         ) as server:
             address = server.sockets[0].getsockname()
             LOG.info("listening on %s:%s", address[0], address[1])
@@ -83,10 +96,22 @@ class OnlineServer:
                 ready.set_result(address[1])
             await self.loop()
 
-    def health(self, connection: ServerConnection, request):
+    def http_request(self, connection: ServerConnection, request):
+        """Answer plain HTTP, such as a browser visit, instead of failing the handshake."""
         if request.path == "/health":
             return connection.respond(http.HTTPStatus.OK, "ok\n")
-        return None
+        if request.headers.get("Upgrade", "").lower() == "websocket":
+            return None
+        LOG.info(
+            "HTTP request for %s from %s", request.path,
+            request.headers.get("User-Agent", "an unnamed client"),
+        )
+        if request.path != "/":
+            return connection.respond(http.HTTPStatus.NOT_FOUND, "Not found\n")
+        page = BROWSER_PAGE.format(
+            scheme="wss" if self.secure else "ws", host=request.headers.get("Host", ""),
+        )
+        return connection.respond(http.HTTPStatus.OK, page)
 
     async def loop(self) -> None:
         interval = 1 / self.game.rules["tick_rate"]

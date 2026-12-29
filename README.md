@@ -81,8 +81,9 @@ docker run -p 7788:7788 -v online-data:/data online-server
 
 The server answers on `ws://127.0.0.1:7788` and keeps accounts in
 `online.sqlite3` in the folder you started it from, or in the `online-data`
-volume with Docker. For a second player on your network, start it with
-`--host 0.0.0.0` and use this machine's address instead of `127.0.0.1`.
+volume with Docker. Opening that address in a browser shows a short page, not
+a game; only the game connects. For a second player on your network, start it
+with `--host 0.0.0.0` and use this machine's address instead of `127.0.0.1`.
 
 In the game, press `O`, enter `ws://127.0.0.1:7788` and a name, then choose
 Connect. The first visit creates the account. To skip the panel, start the game

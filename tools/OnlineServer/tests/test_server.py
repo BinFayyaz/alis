@@ -8,6 +8,7 @@ import json
 import statistics
 import time
 import unittest
+import urllib.error
 import urllib.request
 from unittest import mock
 
@@ -138,3 +139,15 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
             return urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=5).read()
 
         self.assertEqual(await asyncio.to_thread(read), b"ok\n")
+
+    async def test_browser_visit_gets_a_page(self) -> None:
+        def read(path: str) -> tuple[int, str]:
+            with urllib.request.urlopen(f"http://127.0.0.1:{self.port}{path}", timeout=5) as answer:
+                return answer.status, answer.read().decode()
+
+        status, page = await asyncio.to_thread(read, "/")
+        self.assertEqual(status, 200)
+        self.assertIn(f"ws://127.0.0.1:{self.port}", page)
+        with self.assertRaises(urllib.error.HTTPError) as missing:
+            await asyncio.to_thread(read, "/favicon.ico")
+        self.assertEqual(missing.exception.code, 404)
